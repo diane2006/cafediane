@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prototipo local del menú de Café Diane, en Las Guías Oriente, Coclé."><title>Café Diane · Menú para llevar</title><link rel="stylesheet" href="estilos.css"><script defer src="app.js"></script></head>
+<body>
+<header class="top"><div class="wrap bar"><a class="brand" href="#menu"><span aria-hidden="true">☕</span> Café Diane</a><nav aria-label="Vistas de la demo"><a href="#menu" id="navMenu">Menú</a><a href="#panel" id="navPanel">Panel de prueba</a></nav></div></header>
+<main class="wrap">
+<section id="publico">
+<div class="hero"><div><p class="eyebrow">LAS GUÍAS ORIENTE · COCLÉ</p><h1>Una parada<br>con <em>sabor.</em></h1><p>Café, antojitos y comida para llevar.<br>Paga por Yappy y retira en el local.</p><a class="button primary" href="#carta">Ver menú</a></div>
+<svg viewBox="0 0 320 225" role="img" aria-label="Ilustración de una taza de café" class="cup"><circle cx="168" cy="114" r="98" fill="#f6c86d"/><path d="M119 67c22-15-18-25 0-45m37 42c22-15-18-25 0-45m38 48c22-15-18-25 0-45" fill="none" stroke="#6e4028" stroke-width="5" stroke-linecap="round"/><ellipse cx="171" cy="186" rx="112" ry="17" fill="#824a2d"/><ellipse cx="167" cy="180" rx="108" ry="14" fill="#fff3d8"/><path d="M224 91h24c38 0 36 49-3 51h-26" fill="none" stroke="#fff3d8" stroke-width="13"/><path d="M94 88h134v28c0 32-22 56-52 56h-31c-30 0-51-24-51-56z" fill="#fffaeb"/><ellipse cx="161" cy="88" rx="67" ry="19" fill="#fdf0ce"/><ellipse cx="161" cy="89" rx="58" ry="13" fill="#532e24"/><path d="M157 119c-11-11-25 4 4 22 29-18 15-33 4-22l-4 4z" fill="#a54426"/></svg></div>
+<section id="carta"><div class="sectionTitle"><div><p class="eyebrow">RETIRO EN EL LOCAL</p><h2>Menú de hoy</h2></div><span class="demo">Productos y precios de ejemplo</span></div>
+<div id="filtros" class="filters" aria-label="Filtrar menú"></div><div id="productos" class="cards"></div></section>
+<section class="box pickup" aria-labelledby="pickupTitle">
+  <div><p class="eyebrow">SIN DELIVERY</p><h2 id="pickupTitle">Tu pedido para retirar</h2><ul id="pedido" class="order"></ul><p id="pedidoTotal"></p><button id="copiarPedido" class="button" type="button" hidden>Copiar resumen</button><p id="pedidoEstado" role="status"></p></div>
+  <div><p class="eyebrow">PAGO MANUAL</p><h3>Yappy</h3><p>Número configurado: <strong id="yappyPublico"></strong></p><p>Confirma primero que el café puede preparar tu pedido. El pago se hace en la app de Yappy y el café debe verificarlo antes del retiro.</p><p class="muted">Esta demo no envía pedidos ni procesa pagos. No hagas transferencias de prueba.</p></div>
+</section></section>
+<section id="panel" hidden>
+<div class="panelHero"><p class="eyebrow">DEMO LOCAL · NO ES UN PANEL PROTEGIDO</p><h1>Panel de prueba</h1><p>Prueba la edición del menú y el registro de ventas en el mostrador. No procesa pagos ni sincroniza dispositivos.</p></div>
+<form id="yappyForm" class="box paysettings"><div><h2>Datos para Yappy</h2><p class="muted">Déjalo vacío para mostrar un marcador que no se puede usar para pagar.</p></div><label>Celular de Yappy <input id="yappyNumero" inputmode="numeric" placeholder="XXXX-XXXX" maxlength="9" pattern="[6][0-9]{3}-?[0-9]{4}"></label><button class="button" type="submit">Guardar número</button><p id="yappyEstado" role="status"></p></form>
+<div class="stats" id="totales"></div><div class="dashboard">
+<section class="box"><h2>Editar menú</h2><p class="muted">Los cambios se reflejan en el menú de este navegador.</p><div id="editor"></div>
+<form id="productoForm" class="productForm">
+<h3 id="productoTitulo">Agregar producto</h3>
+<label>Nombre <input id="productoNombre" required maxlength="60"></label>
+<label>Categoría <input id="productoCategoria" list="categorias" maxlength="30" required><datalist id="categorias"></datalist></label>
+<label>Precio (B/.) <input id="productoPrecio" type="number" min=".01" max="999.99" step=".01" required></label>
+<label>Descripción <textarea id="productoDescripcion" maxlength="160" rows="2"></textarea></label>
+<label>Foto (opcional) <input id="productoFoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<img id="fotoPreview" alt="Foto actual del producto" hidden>
+<label class="check"><input id="quitarFoto" type="checkbox"> Quitar foto actual</label>
+<label class="check"><input id="productoDisponible" type="checkbox" checked> Disponible</label>
+<div class="formActions"><button type="submit" class="button primary">Guardar producto</button><button id="cancelarProducto" class="button" type="button" hidden>Cancelar edición</button></div>
+<p id="productoEstado" role="status"></p>
+</form></section>
+<section class="box"><h2>Registrar venta</h2><p class="muted">Elige las cantidades de una compra presencial. Si fue por Yappy, confirma el pago en tu app antes de registrarlo en una versión real.</p><form id="venta"><div id="cantidades"></div><label>Forma de pago <select id="metodo"><option>Efectivo</option><option>Yappy</option></select></label><p class="venta-total">Total: <strong id="importe">B/. 0.00</strong></p><button class="button primary" type="submit">Guardar venta de prueba</button></form><p id="estado" role="status"></p>
+<h3>Últimas ventas de hoy</h3><ul id="historial" class="history"></ul></section>
+</div></section>
+<noscript>Activa JavaScript para usar el menú y el panel de prueba.</noscript>
+</main><footer><div class="wrap">Café Diane · Las Guías Oriente, Río Hato, Antón, Coclé<br><small>Prototipo local. Los precios y las ventas son de prueba.</small></div></footer>
+</body></html>

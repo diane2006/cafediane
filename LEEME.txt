@@ -1,0 +1,21 @@
+CAFÉ DIANE · VERSIÓN 2 (PROTOTIPO LOCAL)
+
+1. Extrae el ZIP y abre index.html en Chrome o Edge.
+2. Panel de prueba → Agregar producto: nombre, categoría nueva o existente,
+   precio, descripción y foto opcional. Guarda. Usa Editar para cambiar un
+   producto o Disponible para marcarlo agotado. Las fotos se reducen al subirlas.
+3. Panel de prueba → Datos para Yappy: escribe el celular y guarda. Mientras
+   esté vacío, aparecerá XXXX-XXXX, que no es un número de pago. No uses esta
+   demo para enviar transferencias. No hay enlace de cobro ni confirmación automática.
+4. Menú: agrega productos al pedido, ajusta las cantidades y copia el resumen.
+   El sitio no envía ni reserva el pedido. La recogida es únicamente en el local.
+5. Panel de prueba → Registrar venta: las ventas presenciales se registran por
+   separado; escoger Yappy no envía dinero. Confirma siempre el pago en la app.
+
+Los productos y precios iniciales son ejemplos. El panel no está protegido;
+no publiques esta demo ni guardes información real. Las fotos, cambios y
+ventas se guardan en el navegador cuando permite almacenamiento; no se
+sincronizan entre aparatos. El pedido se conserva solo mientras la página
+está abierta. No requiere instalar programas ni cambiar código para editar.
+La versión pública necesitará un panel con acceso protegido, datos compartidos
+y un proceso para recibir pedidos y confirmar pagos.
